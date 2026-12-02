@@ -67,7 +67,7 @@ class ChatVM(app: Application) : AndroidViewModel(app) {
         refresh()
     }
 
-    fun setRoute(v: String) {
+    fun selectRoute(v: String) {
         route = v
         store.setRoute(v)
     }
@@ -100,7 +100,7 @@ class ChatVM(app: Application) : AndroidViewModel(app) {
         if (!p.custom) return
         providers = providers.filter { it.id != id }
         store.saveProviders(providers)
-        if (route == id) setRoute("auto")
+        if (route == id) selectRoute("auto")
     }
 
     suspend fun loadModels(p: ProviderEntry): Result<List<String>> {

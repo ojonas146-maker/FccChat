@@ -176,12 +176,12 @@ fun RouteMenu(vm: ChatVM) {
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(
                 text = { Text("Automático (com fallback)") },
-                onClick = { vm.setRoute("auto"); open = false },
+                onClick = { vm.selectRoute("auto"); open = false },
             )
             usable.forEach { p ->
                 DropdownMenuItem(
                     text = { Text("${p.name} · ${p.model}") },
-                    onClick = { vm.setRoute(p.id); open = false },
+                    onClick = { vm.selectRoute(p.id); open = false },
                 )
             }
         }
